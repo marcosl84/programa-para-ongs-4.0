@@ -1,0 +1,322 @@
+:root {
+  --primary-color: #3498db; /* Azul principal */
+  --secondary-color: #2c3e50; /* Azul escuro para headers */
+  --success-color: #27ae60; /* Verde para sucessos */
+  --error-color: #e74c3c; /* Vermelho para erros */
+  --neutral-dark: #333333;
+  --neutral-light: #ecf0f1;
+  --neutral-white: #ffffff;
+  --font-family: 'Arial', sans-serif;
+  --spacing-md: 1.5rem;
+  --spacing-sm: 1rem;
+  --border-radius: 8px; /* Bordas arredondadas */
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra leve */
+  --transition: all 0.3s ease; /* Transições suaves */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--neutral-dark);
+  background-color: var(--neutral-light);
+  transition: var(--transition); /* Transição para mudanças de fundo por página */
+}
+
+/* Estilos por Página (usando classes no body via JS) */
+body.page-index {
+  background: linear-gradient(135deg, var(--neutral-light) 0%, #d5dbdb 100%);
+}
+
+body.page-ongs {
+  background: linear-gradient(135deg, var(--neutral-light) 0%, #a8e6cf 100%); /* Verde suave para ONGs */
+}
+
+body.page-cadastro {
+  background: linear-gradient(135deg, var(--neutral-light) 0%, #ffd3a5 100%); /* Laranja suave para cadastro */
+}
+
+body.page-projetos {
+  background: linear-gradient(135deg, var(--neutral-light) 0%, #c7ecee 100%); /* Azul claro para projetos */
+}
+
+nav {
+  background-color: var(--secondary-color);
+  padding: var(--spacing-sm);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  color: var(--neutral-white);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  font-weight: bold;
+}
+
+nav a:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px); /* Efeito de elevação */
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md);
+  background-color: var(--neutral-white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-top: var(--spacing-md);
+  animation: fadeIn 0.5s ease-in; /* Animação de entrada */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+  font-size: 2.5rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+main {
+  margin-bottom: var(--spacing-md);
+}
+
+section {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--neutral-light);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+section:hover {
+  transform: scale(1.05); /* Efeito de zoom suave */
+}
+
+.content-hero {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--neutral-white);
+  text-align: center;
+  padding: 2rem;
+  border-radius: var(--border-radius);
+}
+
+.img-responsive {
+  max-width: 50%;
+  height: auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.img-responsive:hover {
+  transform: scale(1.05); /* Zoom na imagem */
+}
+
+.btn {
+  background-color: var(--primary-color);
+  color: var(--neutral-white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.btn:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-3px) scale(1.05); /* Elevação e crescimento */
+}
+
+.btn:active {
+  transform: translateY(0) scale(1); /* Efeito de clique */
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+  animation: shake 0.3s ease; /* Animação de tremor para erros */
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.mensagem-sucesso {
+  display: none;
+  background-color: var(--success-color);
+  color: var(--neutral-white);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  margin-top: var(--spacing-sm);
+  box-shadow: var(--shadow);
+  animation: fadeIn 0.5s ease;
+}
+
+.ong-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ong-item {
+  background-color: var(--neutral-white);
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  border-left: 5px solid var(--primary-color); /* Barra lateral colorida */
+}
+
+.ong-item:hover {
+  background-color: var(--neutral-light);
+  transform: translateX(5px); /* Deslizamento lateral */
+}
+
+.link-clicavel {
+  color: var(--primary-color);
+  text-decoration: underline;
+  transition: var(--transition);
+}
+
+.link-clicavel:hover {
+  color: var(--secondary-color);
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: var(--spacing-sm);
+  background-color: var(--secondary-color);
+  color: var(--neutral-white);
+  box-shadow: var(--shadow);
+  margin-top: var(--spacing-md);
+}
+
+/* Estilos Específicos para a Página de Cadastro (Blocos em Lista) */
+.page-cadastro .container {
+  max-width: 800px; 
+}
+
+.page-cadastro fieldset {
+  display: block; /* Garante empilhamento vertical */
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-md);
+  background-color: var(--neutral-white);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: var(--transition);
+  counter-increment: section; /* Para numeração */
+}
+
+.page-cadastro fieldset:hover {
+  border-color: var(--secondary-color);
+  transform: translateY(-2px); /* Elevação leve */
+}
+
+.page-cadastro fieldset::before {
+  content: counter(section) ". "; /* Numeração automática (1., 2., etc.) */
+  font-weight: bold;
+  color: var(--primary-color);
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background-color: var(--neutral-light);
+  padding: 0 0.5rem;
+  border-radius: var(--border-radius);
+}
+
+.page-cadastro legend {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--secondary-color);
+  margin-bottom: var(--spacing-sm);
+  padding: 0 var(--spacing-sm);
+  background-color: var(--neutral-light);
+  border-radius: var(--border-radius);
+  width: auto;
+  display: inline-block;
+}
+
+.page-cadastro label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: var(--neutral-dark);
+}
+
+.page-cadastro input,
+.page-cadastro select,
+.page-cadastro textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  margin-bottom: var(--spacing-sm);
+}
+
+.page-cadastro input:focus,
+.page-cadastro select:focus,
+.page-cadastro textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.5); /* Destaque no foco */
+  outline: none;
+}
+
+.page-cadastro .btn {
+  width: 100%; /* Botão full-width para mobile */
+  margin-top: var(--spacing-sm);
+}
+
+/* Responsividade Geral */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+  .container {
+    padding: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  section {
+    padding: var(--spacing-sm);
+  }
+  /* Responsividade para Cadastro */
+  .page-cadastro fieldset {
+    margin-bottom: var(--spacing-sm);
+    padding: var(--spacing-sm);
+  }
+  .page-cadastro legend {
+    font-size: 1rem;
+  }
+}
