@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"uri": "vscode-remote://codespaces+ghastly-fishsticks-x5qpq5rg7r563vq6g/workspaces/programa-para-ongs-4.0"
+		}
+	],
+	"remoteAuthority": "codespaces+ghastly-fishsticks-x5qpq5rg7r563vq6g",
+	"settings": {
+		"liveServer.settings.port": 5501
+	}
+}
